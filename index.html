@@ -1,901 +1,340 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>English Quest — Reading Challenge</title>
-<style>
-  /* ─── TOKENS ─────────────────────────────────────────── */
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap');
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Acróstico del Día de la Mujer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --ink:      #12100e;
-    --paper:    #f5f0e8;
-    --paper2:   #ede7d9;
-    --cream:    #faf7f2;
-    --gold:     #c8953a;
-    --gold-lt:  #f0c96e;
-    --teal:     #2a6b6e;
-    --teal-lt:  #4fa3a8;
-    --rose:     #c0444a;
-    --rose-lt:  #f08a8e;
-    --sage:     #4a7c59;
-    --sage-lt:  #82bb96;
-    --radius:   14px;
-    --shadow:   0 4px 24px rgba(18,16,14,.12);
-    --shadow-lg:0 8px 40px rgba(18,16,14,.18);
-    --font-h:   'Fraunces', Georgia, serif;
-    --font-b:   'DM Sans', sans-serif;
-    --trans:    .22s cubic-bezier(.4,0,.2,1);
-  }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fde8f0 0%, #fef0f5 30%, #f0e8fe 60%, #e8f4fe 100%);
+      font-family: 'Lato', sans-serif;
+      padding: 2rem 1rem;
+    }
 
-  /* ─── RESET ──────────────────────────────────────────── */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { font-size: 16px; scroll-behavior: smooth; }
+    .flowers-top {
+      text-align: center;
+      font-size: 28px;
+      letter-spacing: 6px;
+      margin-bottom: 0.5rem;
+      opacity: 0.7;
+    }
 
-  body {
-    font-family: var(--font-b);
-    background: var(--paper);
-    color: var(--ink);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 24px 16px 60px;
-    /* subtle dot texture */
-    background-image: radial-gradient(circle, rgba(200,149,58,.18) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
+    .title-section {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
 
-  /* ─── HEADER ─────────────────────────────────────────── */
-  .site-header {
-    text-align: center;
-    margin-bottom: 32px;
-    animation: fadeDown .6s ease both;
-  }
-  .site-header .logo {
-    font-family: var(--font-h);
-    font-size: clamp(2rem, 6vw, 3.2rem);
-    font-weight: 700;
-    letter-spacing: -.02em;
-    color: var(--ink);
-    line-height: 1;
-  }
-  .site-header .logo span { color: var(--gold); }
-  .site-header .tagline {
-    font-size: .85rem;
-    color: var(--teal);
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    margin-top: 4px;
-    font-weight: 600;
-  }
+    .title-section h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      color: #c06090;
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+    }
 
-  /* ─── HUD ────────────────────────────────────────────── */
-  .hud {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 28px;
-    animation: fadeDown .6s .1s ease both;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .hud-chip {
-    background: var(--cream);
-    border: 2px solid var(--paper2);
-    border-radius: 50px;
-    padding: 10px 22px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 600;
-    font-size: .95rem;
-    box-shadow: var(--shadow);
-    transition: transform var(--trans);
-  }
-  .hud-chip:hover { transform: translateY(-2px); }
-  .hud-chip .icon { font-size: 1.2rem; }
-  .hud-chip .label { color: #888; font-size: .75rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
-  .hud-chip .value { font-family: var(--font-h); font-size: 1.4rem; color: var(--ink); line-height: 1; }
-  #lives-value { color: var(--rose); }
-  #score-value { color: var(--teal); }
+    .title-section p {
+      font-size: 13px;
+      color: #b08090;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
 
-  /* ─── CARD ───────────────────────────────────────────── */
-  .card {
-    width: 100%;
-    max-width: 760px;
-    background: var(--cream);
-    border-radius: 24px;
-    box-shadow: var(--shadow-lg);
-    overflow: hidden;
-    animation: fadeUp .55s .2s ease both;
-  }
+    .input-area {
+      display: flex;
+      gap: 10px;
+      max-width: 440px;
+      margin: 0 auto 2.5rem;
+      background: rgba(255,255,255,0.7);
+      border-radius: 50px;
+      padding: 8px 8px 8px 20px;
+      box-shadow: 0 4px 20px rgba(200,100,150,0.1);
+      border: 1px solid rgba(220,150,180,0.3);
+    }
 
-  /* ─── TEXT PASSAGE ───────────────────────────────────── */
-  .passage-header {
-    background: var(--teal);
-    color: #fff;
-    padding: 18px 28px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .passage-header .badge {
-    background: rgba(255,255,255,.18);
-    border-radius: 6px;
-    padding: 2px 10px;
-    font-size: .72rem;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    font-weight: 700;
-  }
-  .passage-header h2 {
-    font-family: var(--font-h);
-    font-size: 1.1rem;
-    font-weight: 400;
-    font-style: italic;
-    flex: 1;
-  }
+    .input-area input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #9a4070;
+      outline: none;
+      letter-spacing: 2px;
+    }
 
-  .passage-body {
-    padding: 28px 32px 20px;
-    font-size: 1.02rem;
-    line-height: 1.82;
-    border-bottom: 2px dashed var(--paper2);
-    color: #2a2622;
-    position: relative;
-  }
-  .passage-body::before {
-    content: '"';
-    font-family: var(--font-h);
-    font-size: 6rem;
-    color: var(--gold-lt);
-    position: absolute;
-    top: 4px; left: 18px;
-    line-height: 1;
-    pointer-events: none;
-  }
+    .input-area input::placeholder {
+      color: #d4a0b8;
+      font-style: italic;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
 
-  /* ─── QUESTION SECTION ───────────────────────────────── */
-  .question-section { padding: 24px 32px 12px; }
+    .btn-gen {
+      background: linear-gradient(135deg, #e8709a, #c060b0);
+      color: white;
+      border: none;
+      border-radius: 40px;
+      padding: 10px 22px;
+      font-family: 'Lato', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
 
-  .q-type-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: .72rem;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 3px 12px;
-    border-radius: 50px;
-    margin-bottom: 12px;
-  }
-  .q-type-badge.literal  { background: #dff2e8; color: var(--sage); }
-  .q-type-badge.inferential { background: #fff3d8; color: var(--gold); }
+    .btn-gen:hover { opacity: 0.88; transform: scale(1.03); }
+    .btn-gen:active { transform: scale(0.97); }
 
-  .question-text {
-    font-family: var(--font-h);
-    font-size: clamp(1.05rem, 2.8vw, 1.3rem);
-    font-weight: 700;
-    line-height: 1.45;
-    margin-bottom: 22px;
-    color: var(--ink);
-  }
+    .acrostico-container {
+      max-width: 560px;
+      margin: 0 auto;
+      display: none;
+    }
 
-  /* ─── OPTIONS ────────────────────────────────────────── */
-  .options-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    padding-bottom: 28px;
-  }
-  @media(max-width: 520px){ .options-grid { grid-template-columns: 1fr; } }
+    .acrostico-container.visible {
+      display: block;
+      animation: fadeUp 0.6s ease forwards;
+    }
 
-  .option-btn {
-    background: var(--paper);
-    border: 2px solid var(--paper2);
-    border-radius: var(--radius);
-    padding: 14px 18px;
-    text-align: left;
-    cursor: pointer;
-    font-family: var(--font-b);
-    font-size: .95rem;
-    color: var(--ink);
-    transition: background var(--trans), border-color var(--trans), transform var(--trans), box-shadow var(--trans);
-    position: relative;
-    overflow: hidden;
-    line-height: 1.45;
-  }
-  .option-btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: currentColor;
-    opacity: 0;
-    transition: opacity var(--trans);
-  }
-  .option-btn:hover:not(:disabled) {
-    border-color: var(--teal-lt);
-    background: #e8f5f6;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(42,107,110,.14);
-  }
-  .option-btn:active:not(:disabled) { transform: translateY(0); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-  .option-btn .letter {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px; height: 24px;
-    border-radius: 50%;
-    background: var(--paper2);
-    font-weight: 700;
-    font-size: .78rem;
-    margin-right: 10px;
-    flex-shrink: 0;
-    transition: background var(--trans), color var(--trans);
-    vertical-align: middle;
-  }
+    .card-wrap {
+      background: rgba(255,255,255,0.75);
+      border-radius: 24px;
+      padding: 2rem 2rem 1.5rem;
+      box-shadow: 0 8px 40px rgba(200,100,160,0.12);
+      border: 1px solid rgba(220,160,190,0.25);
+      position: relative;
+      overflow: hidden;
+    }
 
-  /* States */
-  .option-btn.correct {
-    background: #e2f5e8;
-    border-color: var(--sage);
-    color: var(--sage);
-    animation: popIn .3s ease;
-  }
-  .option-btn.correct .letter { background: var(--sage); color: #fff; }
+    .card-wrap::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: rgba(240,190,220,0.18);
+    }
 
-  .option-btn.wrong {
-    background: #fce8e9;
-    border-color: var(--rose);
-    color: var(--rose);
-    animation: shake .4s ease;
-  }
-  .option-btn.wrong .letter { background: var(--rose); color: #fff; }
+    .card-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; left: -30px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: rgba(200,180,240,0.18);
+    }
 
-  .option-btn.dimmed { opacity: .35; pointer-events: none; }
-  .option-btn:disabled { cursor: default; }
+    .name-display {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      color: #c06090;
+      text-align: center;
+      letter-spacing: 6px;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
 
-  /* ─── FEEDBACK TOAST ─────────────────────────────────── */
-  .feedback-toast {
-    margin: 0 32px 24px;
-    border-radius: var(--radius);
-    padding: 14px 20px;
-    font-weight: 600;
-    font-size: .95rem;
-    display: none;
-    align-items: center;
-    gap: 10px;
-    animation: fadeUp .3s ease;
-  }
-  .feedback-toast.show { display: flex; }
-  .feedback-toast.correct-msg { background: #e2f5e8; color: var(--sage); border: 2px solid var(--sage-lt); }
-  .feedback-toast.wrong-msg   { background: #fce8e9; color: var(--rose); border: 2px solid var(--rose-lt); }
-  .feedback-toast .explanation { font-weight: 400; margin-top: 2px; font-size: .88rem; opacity: .85; display: block; }
+    .acrostico-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-  /* ─── NEXT BUTTON ────────────────────────────────────── */
-  .next-wrap { display: flex; justify-content: flex-end; padding: 0 32px 28px; }
-  .btn-next {
-    background: var(--teal);
-    color: #fff;
-    border: none;
-    border-radius: 50px;
-    padding: 13px 32px;
-    font-family: var(--font-b);
-    font-size: .95rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: none;
-    align-items: center;
-    gap: 8px;
-    transition: background var(--trans), transform var(--trans), box-shadow var(--trans);
-    box-shadow: 0 4px 16px rgba(42,107,110,.3);
-    letter-spacing: .02em;
-  }
-  .btn-next.show { display: inline-flex; animation: fadeUp .3s .1s ease both; }
-  .btn-next:hover { background: #1f5457; transform: translateY(-2px); box-shadow: 0 6px 22px rgba(42,107,110,.35); }
-  .btn-next:active { transform: translateY(0); }
+    .line-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      animation: slideIn 0.4s ease forwards;
+      opacity: 0;
+    }
 
-  /* ─── GAME OVER OVERLAY ──────────────────────────────── */
-  .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(18,16,14,.6);
-    backdrop-filter: blur(6px);
-    display: none;
-    place-items: center;
-    z-index: 100;
-    padding: 20px;
-  }
-  .overlay.show { display: grid; animation: fadeIn .4s ease; }
-  .overlay-box {
-    background: var(--cream);
-    border-radius: 28px;
-    padding: 48px 40px;
-    max-width: 420px;
-    width: 100%;
-    text-align: center;
-    box-shadow: var(--shadow-lg);
-    animation: scaleIn .4s .1s cubic-bezier(.34,1.56,.64,1) both;
-  }
-  .overlay-box .big-icon { font-size: 4.5rem; line-height: 1; margin-bottom: 18px; }
-  .overlay-box h2 {
-    font-family: var(--font-h);
-    font-size: 2rem;
-    margin-bottom: 8px;
-    color: var(--rose);
-  }
-  .overlay-box .sub { color: #666; font-size: .98rem; margin-bottom: 28px; line-height: 1.6; }
-  .overlay-box .final-score {
-    font-family: var(--font-h);
-    font-size: 3.5rem;
-    font-weight: 700;
-    color: var(--teal);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-  .overlay-box .score-label { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: #888; margin-bottom: 28px; font-weight: 600; }
-  .btn-restart {
-    background: var(--gold);
-    color: var(--ink);
-    border: none;
-    border-radius: 50px;
-    padding: 15px 40px;
-    font-family: var(--font-b);
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background var(--trans), transform var(--trans);
-    box-shadow: 0 4px 18px rgba(200,149,58,.35);
-    letter-spacing: .02em;
-  }
-  .btn-restart:hover { background: #b5832a; transform: translateY(-2px); }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
 
-  /* ─── PROGRESS BAR ───────────────────────────────────── */
-  .progress-track {
-    height: 4px;
-    background: var(--paper2);
-    border-radius: 2px;
-    overflow: hidden;
-    margin: 0 32px 0;
-  }
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--teal-lt), var(--gold));
-    border-radius: 2px;
-    transition: width .5s ease;
-  }
+    .letter-badge {
+      min-width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
 
-  /* ─── Q COUNTER ──────────────────────────────────────── */
-  .q-counter {
-    text-align: right;
-    padding: 8px 32px 0;
-    font-size: .78rem;
-    color: #aaa;
-    font-weight: 600;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-  }
+    .line-text {
+      font-family: 'Lato', sans-serif;
+      font-size: 15px;
+      color: #6a3050;
+      line-height: 1.55;
+      padding-top: 6px;
+      font-weight: 300;
+    }
 
-  /* ─── LIFE ICONS ─────────────────────────────────────── */
-  .life-icons { display: flex; gap: 2px; }
-  .heart { font-size: 1rem; transition: transform .3s, opacity .3s; }
-  .heart.lost { opacity: .2; transform: scale(.7); }
+    .divider {
+      margin: 1.5rem 0 1rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200,120,160,0.3), transparent);
+    }
 
-  /* ─── ANIMATIONS ─────────────────────────────────────── */
-  @keyframes fadeDown  { from { opacity:0; transform:translateY(-18px) } to { opacity:1; transform:none } }
-  @keyframes fadeUp    { from { opacity:0; transform:translateY(18px)  } to { opacity:1; transform:none } }
-  @keyframes fadeIn    { from { opacity:0 } to { opacity:1 } }
-  @keyframes scaleIn   { from { opacity:0; transform:scale(.85) } to { opacity:1; transform:none } }
-  @keyframes shake     { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-7px)} 40%,80%{transform:translateX(7px)} }
-  @keyframes popIn     { 0%{transform:scale(.9)} 60%{transform:scale(1.05)} 100%{transform:scale(1)} }
-  @keyframes heartbeat { 0%,100%{transform:scale(1)} 30%{transform:scale(1.22)} }
+    .footer-msg {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      color: #c08090;
+      font-style: italic;
+      letter-spacing: 1px;
+    }
 
-  .score-bump { animation: popIn .35s ease; }
-</style>
+    .deco-flowers {
+      text-align: center;
+      font-size: 20px;
+      letter-spacing: 4px;
+      margin-top: 1.2rem;
+      opacity: 0.6;
+    }
+
+    .loading-dots {
+      display: none;
+      text-align: center;
+      color: #c070a0;
+      font-size: 13px;
+      margin: 1rem 0;
+      letter-spacing: 2px;
+    }
+
+    .loading-dots.show { display: block; }
+  </style>
 </head>
 <body>
 
-<!-- ── HEADER ───────────────────────────────────────────────── -->
-<header class="site-header">
-  <div class="logo">English<span>Quest</span></div>
-  <div class="tagline">Reading Comprehension Challenge</div>
-</header>
+  <div class="flowers-top">✿ ❀ ✿ ❀ ✿</div>
 
-<!-- ── HUD ──────────────────────────────────────────────────── -->
-<div class="hud">
-  <div class="hud-chip">
-    <span class="icon">⭐</span>
-    <div>
-      <div class="label">Score</div>
-      <div class="value" id="score-value">0</div>
+  <div class="title-section">
+    <h1>Acróstico del Día de la Mujer</h1>
+    <p>Escribe un nombre y recibe un mensaje único</p>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="nameInput" placeholder="Escribe el nombre aquí..." maxlength="18" />
+    <button class="btn-gen" onclick="generateAcrostic()">Crear ✦</button>
+  </div>
+
+  <div class="loading-dots" id="loading">Creando tu acróstico...</div>
+
+  <div class="acrostico-container" id="result">
+    <div class="card-wrap">
+      <div class="name-display" id="nameDisplay"></div>
+      <div class="acrostico-lines" id="acrosticoLines"></div>
+      <div class="divider"></div>
+      <div class="footer-msg">Con amor, en tu día especial ♡</div>
     </div>
-  </div>
-  <div class="hud-chip">
-    <span class="icon">❤️</span>
-    <div>
-      <div class="label">Lives</div>
-      <div class="life-icons" id="life-icons"></div>
-    </div>
-  </div>
-  <div class="hud-chip">
-    <span class="icon">📖</span>
-    <div>
-      <div class="label">Questions</div>
-      <div class="value" id="total-value">0</div>
-    </div>
-  </div>
-</div>
-
-<!-- ── MAIN CARD ─────────────────────────────────────────────── -->
-<div class="card" id="game-card">
-
-  <!-- Passage -->
-  <div class="passage-header">
-    <span class="badge" id="level-badge">Basic</span>
-    <h2 id="passage-title">Loading…</h2>
-  </div>
-  <div class="passage-body" id="passage-text"></div>
-
-  <!-- Q counter + progress -->
-  <div class="q-counter">Question <span id="q-num">1</span></div>
-  <div style="padding:6px 32px 0">
-    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="deco-flowers">❁ ✾ ❁ ✾ ❁</div>
   </div>
 
-  <!-- Question -->
-  <div class="question-section">
-    <div class="q-type-badge" id="q-type-badge">Literal</div>
-    <div class="question-text" id="question-text"></div>
-    <div class="options-grid" id="options-grid"></div>
-  </div>
+  <script>
+    const frases = {
+      A: ["Admirable en todo lo que hace, su fuerza no tiene igual.", "Alguien que ilumina cada espacio que pisa.", "Atrevida, auténtica, y absolutamente extraordinaria.", "Amor que se convierte en todo lo que toca."],
+      B: ["Brillante como la luz que guía a quienes la rodean.", "Bondadosa de corazón, generosa sin pedir nada a cambio.", "Bella por dentro y por fuera, en cada gesto y mirada."],
+      C: ["Con una sonrisa capaz de cambiar cualquier día.", "Corajuda, capaz, y siempre más fuerte de lo que cree.", "Cálida presencia que el mundo necesita más.", "Con un alma que el mundo no merece pero agradece."],
+      D: ["Dedicada a todo lo que ama con una pasión enorme.", "Dulce pero fuerte, suave pero inquebrantable.", "Deja huella en cada persona que tiene la suerte de conocerla."],
+      E: ["Especial de esas maneras que no se pueden explicar con palabras.", "Elegante en su fuerza, poderosa en su ternura.", "Extraordinaria, aunque a veces no lo vea en el espejo."],
+      F: ["Fuerte como pocas, valiente como ninguna.", "Fiel a sí misma en cada momento, en cada decisión.", "Fue, es y será siempre una razón para admirar."],
+      G: ["Grande no por lo que tiene, sino por lo que da.", "Generosa con su tiempo, su amor y su energía.", "Genuina en cada sonrisa, cada abrazo, cada palabra."],
+      H: ["Hermosa en su esencia, poderosa en su ser.", "Honesta y noble, de las que el mundo necesita más.", "Hace que todo parezca posible con solo estar presente."],
+      I: ["Incomparable, única, irrepetible.", "Irradia luz en los momentos más oscuros.", "Inspiradora sin proponérselo, solo siendo ella misma."],
+      J: ["Joya única que brilla con luz propia.", "Jamás se rinde, aunque el camino sea difícil.", "Justa, genuina y llena de una fuerza silenciosa."],
+      K: ["Karisma que conquista sin intentarlo.", "Kinética en su energía, imparable en su camino."],
+      L: ["Luminosa, de esas que alumbran sin darse cuenta.", "Libre en su espíritu, auténtica en su esencia.", "La fuerza que mueve montañas cuando decide hacerlo."],
+      M: ["Mujer de esas que marcan un antes y un después.", "Maravillosa en sus pequeños y grandes gestos.", "Más fuerte de lo que las palabras pueden describir."],
+      N: ["Noble de corazón, generosa de alma.", "Nunca deja de levantarse, sin importar cuántas veces caiga.", "Natural y genuina, exactamente como el mundo la necesita."],
+      O: ["Orgullosa de lo que es, de lo que ha construido.", "Original en cada detalle, única en su manera de ser.", "Ofrece lo mejor de sí misma sin pedir nada a cambio."],
+      P: ["Poderosa de una manera que no siempre ve en sí misma.", "Parte de las personas que hacen del mundo un mejor lugar.", "Profunda en sus sentimientos, genuina en sus acciones."],
+      Q: ["Quien la conoce, la admira. Quien la quiere, lo da todo.", "Que sepa que su presencia transforma todo a su alrededor."],
+      R: ["Resiliente, de las que se levantan más fuertes.", "Radiante sin proponérselo, hermosa sin buscarlo.", "Real en cada momento, nunca lo que no es."],
+      S: ["Siempre presente cuando más se la necesita.", "Su fuerza inspira sin que ella lo sepa.", "Singular, de esas mujeres que uno no olvida jamás."],
+      T: ["Tiene una fuerza que ella misma subestima.", "Tranquila por fuera, volcán de pasión por dentro.", "Todo lo que toca lo convierte en algo mejor."],
+      U: ["Única en su forma de ver y sentir el mundo.", "Una presencia que llena el espacio de otra manera.", "Un alma que no se encuentra dos veces en la vida."],
+      V: ["Valiente de verdad, no de las que no sienten miedo, sino de las que siguen igual.", "Valiosa más allá de lo que cualquier palabra pueda describir.", "Vibra con una energía que contagia a todos."],
+      W: ["Wow es lo que uno siente al conocerla de verdad.", "Wonder en su más pura y genuina expresión."],
+      X: ["Xtraordinaria, porque las letras normales no alcanzan.", "X marca el lugar donde todo se vuelve especial, y ese lugar eres tú."],
+      Y: ["Y aun así, con todo lo que carga, sigue sonriendo.", "Ya sea en calma o en tormenta, siempre encuentra el camino."],
+      Z: ["Zafiro entre personas, rara y valiosa.", "Zenith de lo que una persona puede llegar a ser."]
+    };
 
-  <!-- Feedback -->
-  <div class="feedback-toast" id="feedback-toast">
-    <span id="feedback-icon">✅</span>
-    <div>
-      <span id="feedback-msg"></span>
-      <span class="explanation" id="feedback-exp"></span>
-    </div>
-  </div>
-
-  <!-- Next -->
-  <div class="next-wrap">
-    <button class="btn-next" id="btn-next" onclick="nextQuestion()">Next Question →</button>
-  </div>
-
-</div>
-
-<!-- ── GAME OVER OVERLAY ──────────────────────────────────────── -->
-<div class="overlay" id="overlay">
-  <div class="overlay-box">
-    <div class="big-icon">💔</div>
-    <h2>Game Over!</h2>
-    <p class="sub">You ran out of lives. Keep practicing your English reading!</p>
-    <div class="final-score" id="final-score">0</div>
-    <div class="score-label">points earned</div>
-    <button class="btn-restart" onclick="restartGame()">🔄 Play Again</button>
-  </div>
-</div>
-
-<script>
-/* ═══════════════════════════════════════════════════════════════
-   DATA — passages + questions
-   Each passage has: title, level, text, questions[]
-   Each question has: type ('literal'|'inferential'), text, options[], answer (index), explanation
-═══════════════════════════════════════════════════════════════ */
-const DATA = [
-  {
-    title: "The Lost Dog",
-    level: "Basic",
-    text: `Tom has a small brown dog named Max. One afternoon, Max ran out of the yard while Tom was playing in the garden. Tom looked everywhere — behind the bushes, under the porch, and down the street — but he could not find Max. Tom felt very sad and worried. He made colorful signs with Max's photo and put them on every tree in the neighborhood. The next morning, a kind neighbor called Tom and said she had found Max sleeping in her garden. Tom ran as fast as he could to get him. He gave Max a big hug and promised to always keep the garden gate closed.`,
-    questions: [
-      {
-        type: "literal",
-        text: "What is the name of Tom's dog?",
-        options: ["Buddy", "Max", "Rocky", "Spot"],
-        answer: 1,
-        explanation: "The text says 'Tom has a small brown dog named Max.'"
-      },
-      {
-        type: "inferential",
-        text: "Why did Tom promise to keep the garden gate closed?",
-        options: [
-          "Because his parents told him to",
-          "Because he wanted to plant flowers",
-          "To prevent Max from escaping again",
-          "Because the gate was broken"
-        ],
-        answer: 2,
-        explanation: "Tom learned from his experience — if the gate had been closed, Max would not have escaped."
+    function getPhraseForLetter(letter) {
+      const key = letter.toUpperCase();
+      if (frases[key] && frases[key].length > 0) {
+        const opts = frases[key];
+        return opts[Math.floor(Math.random() * opts.length)];
       }
-    ]
-  },
-  {
-    title: "A Rainy Afternoon",
-    level: "Basic",
-    text: `Sara loves to read books. On rainy days, she makes herself a cup of hot chocolate, wraps a blanket around her shoulders, and sits by the window. She reads for hours while listening to the sound of rain tapping against the glass. Her favorite books are about adventures in magical lands. One afternoon, the rain lasted all day, and Sara finished an entire book. She was so happy that she immediately started another one. Her mother called her for dinner three times before she finally put the book down.`,
-    questions: [
-      {
-        type: "literal",
-        text: "What does Sara drink while reading on rainy days?",
-        options: ["Tea", "Coffee", "Hot chocolate", "Orange juice"],
-        answer: 2,
-        explanation: "The text states: 'she makes herself a cup of hot chocolate.'"
-      },
-      {
-        type: "inferential",
-        text: "What does it tell us about Sara that her mother had to call her THREE times for dinner?",
-        options: [
-          "Sara was angry at her mother",
-          "Sara was so absorbed in her book she lost track of time",
-          "Sara did not like the food",
-          "Sara was asleep"
-        ],
-        answer: 1,
-        explanation: "Being called multiple times suggests Sara was deeply concentrated on her reading and not paying attention to anything else."
-      }
-    ]
-  },
-  {
-    title: "The New Student",
-    level: "Basic",
-    text: `On Monday morning, a new student arrived at Maplewood Elementary School. Her name was Lily, and she had just moved from another city. She felt nervous as she walked into the classroom because she did not know anyone. Her teacher, Mrs. Green, introduced her to the class and asked everyone to make her feel welcome. A girl named Emma immediately offered Lily the seat next to her and shared her colored pencils during art class. By the end of the day, Lily and Emma were already laughing together. Lily went home feeling much better than she had expected.`,
-    questions: [
-      {
-        type: "literal",
-        text: "What did Emma share with Lily during art class?",
-        options: ["Her lunch", "Her colored pencils", "Her notebook", "Her eraser"],
-        answer: 1,
-        explanation: "The text clearly states Emma 'shared her colored pencils during art class.'"
-      },
-      {
-        type: "inferential",
-        text: "How did Lily probably feel when she arrived at school in the morning?",
-        options: [
-          "Excited and confident",
-          "Bored and tired",
-          "Anxious and uncertain",
-          "Happy and relaxed"
-        ],
-        answer: 2,
-        explanation: "The text says she 'felt nervous' and didn't know anyone, indicating anxiety about the new situation."
-      }
-    ]
-  },
-  {
-    title: "The Old Lighthouse",
-    level: "Intermediate",
-    text: `For over a hundred years, the lighthouse at Cape Morgan guided ships safely through the rocky coastline. Old George, the lighthouse keeper, had tended its flame for forty years without missing a single night. He knew every sound the sea could make — the whisper of calm waters, the groan of approaching storms. When the government announced the lighthouse would be replaced by an automated system, George sat quietly for a long time. He did not protest or complain. He simply climbed the tower one last time at sunset, watched the light sweep across the darkening ocean, and walked home. The automated light began its duty the following morning, but the fishermen in the village said it never felt quite the same.`,
-    questions: [
-      {
-        type: "literal",
-        text: "How many years had George been the lighthouse keeper?",
-        options: ["Over a hundred", "Twenty", "Forty", "Ten"],
-        answer: 2,
-        explanation: "The text states he 'had tended its flame for forty years.'"
-      },
-      {
-        type: "inferential",
-        text: "Why might the fishermen say the automated light 'never felt quite the same'?",
-        options: [
-          "The new light was broken",
-          "A machine cannot replace the human care and dedication George showed",
-          "The light was in the wrong position",
-          "The fishermen preferred darkness"
-        ],
-        answer: 1,
-        explanation: "The story emphasizes George's deep personal connection to his work. The fishermen likely sensed the loss of that human element."
-      }
-    ]
-  },
-  {
-    title: "The Community Garden",
-    level: "Intermediate",
-    text: `The empty lot on Birch Street had been an eyesore for years — full of weeds, broken glass, and old tires. Then, one spring, a retired teacher named Mrs. Okonkwo organized a neighborhood meeting. She proposed turning the lot into a community garden. Some residents were skeptical: "Who will maintain it?" they asked. "We all will," she replied. Over the following weeks, neighbors of all ages showed up with shovels, seeds, and enthusiasm. By summer, the garden was producing tomatoes, peppers, sunflowers, and herbs. Children who had never seen a plant grow tended their own small plots. The lot that had once divided the neighborhood — no one wanted to look at it — now brought everyone together.`,
-    questions: [
-      {
-        type: "literal",
-        text: "Who organized the neighborhood meeting about the empty lot?",
-        options: ["A local politician", "A young farmer", "A retired teacher named Mrs. Okonkwo", "The mayor"],
-        answer: 2,
-        explanation: "The text directly states: 'a retired teacher named Mrs. Okonkwo organized a neighborhood meeting.'"
-      },
-      {
-        type: "inferential",
-        text: "What is the main idea the author wants to convey with this story?",
-        options: [
-          "Gardening is a useful hobby",
-          "Community cooperation can transform problems into something positive",
-          "Children should learn about plants in school",
-          "Empty lots should be cleaned by the government"
-        ],
-        answer: 1,
-        explanation: "The story shows how collective effort turned something negative (an eyesore) into something that brought the community together."
-      }
-    ]
-  },
-  {
-    title: "Night Owls",
-    level: "Intermediate",
-    text: `Scientists have long studied why some people are naturally 'night owls' — preferring to stay up late and sleep in — while others are 'early birds.' Research suggests this is largely determined by genetics and internal body clocks, known as circadian rhythms. A night owl forced to work a 9-to-5 schedule is essentially living in a state of permanent jet lag, which can affect concentration, mood, and health. Some companies and schools have begun experimenting with flexible start times, reporting improvements in productivity and well-being. Critics argue, however, that discipline and routine are more important than biology. The debate continues, but the science increasingly suggests that being a night owl is not a character flaw — it may simply be who you are.`,
-    questions: [
-      {
-        type: "literal",
-        text: "What term is used in the text for the internal body clock?",
-        options: ["Sleep pattern", "Circadian rhythm", "Biological timer", "Night cycle"],
-        answer: 1,
-        explanation: "The text mentions 'internal body clocks, known as circadian rhythms.'"
-      },
-      {
-        type: "inferential",
-        text: "What does the phrase 'permanent jet lag' suggest about night owls working 9-to-5 jobs?",
-        options: [
-          "They travel a lot for work",
-          "They are always late to work",
-          "Their natural schedule is constantly misaligned with their required schedule",
-          "They sleep better after traveling"
-        ],
-        answer: 2,
-        explanation: "Jet lag occurs when your body clock is out of sync with local time. The author uses this analogy to show night owls face a similar daily misalignment."
-      }
-    ]
-  },
-  {
-    title: "The Marathon Runner",
-    level: "Basic",
-    text: `Maria had never run more than five kilometers in her life when she decided to sign up for a marathon. Her friends thought she was joking. "A marathon is 42 kilometers," they reminded her. But Maria was determined. She started training six months before the race, waking up early every morning to run, even in cold weather. There were days when her legs ached so much she wanted to quit. On race day, Maria crossed the finish line in just over five hours, crying and smiling at the same time. Her friends were there cheering, louder than anyone.`,
-    questions: [
-      {
-        type: "literal",
-        text: "How long did Maria train before the marathon?",
-        options: ["One year", "Six months", "Three months", "Two weeks"],
-        answer: 1,
-        explanation: "The text states she started training 'six months before the race.'"
-      },
-      {
-        type: "inferential",
-        text: "Why were Maria's friends 'louder than anyone' at the finish line?",
-        options: [
-          "They had a loudspeaker",
-          "They were surprised and proud, having doubted her at first",
-          "They won a contest",
-          "They were professional cheerleaders"
-        ],
-        answer: 1,
-        explanation: "Initially, her friends doubted her and thought she was joking. Witnessing her succeed likely made them especially proud and enthusiastic."
-      }
-    ]
-  },
-  {
-    title: "Deep Ocean Mysteries",
-    level: "Intermediate",
-    text: `More than 80 percent of the world's oceans remain unexplored. The deep sea — below 200 meters — is a world of extreme cold, crushing pressure, and total darkness. Yet life thrives there in surprising ways. Creatures such as the anglerfish use bioluminescence, producing their own light to attract prey. Giant squid, once thought to be sea monsters by ancient sailors, can grow up to 13 meters long. Scientists use remotely operated vehicles (ROVs) to explore these depths, and almost every expedition returns with new species never seen before. The deep ocean reminds us that Earth still holds countless secrets waiting to be discovered.`,
-    questions: [
-      {
-        type: "literal",
-        text: "What percentage of the world's oceans remain unexplored?",
-        options: ["50 percent", "65 percent", "More than 80 percent", "About 30 percent"],
-        answer: 2,
-        explanation: "The text begins: 'More than 80 percent of the world's oceans remain unexplored.'"
-      },
-      {
-        type: "inferential",
-        text: "Why did ancient sailors probably think giant squid were sea monsters?",
-        options: [
-          "They found them in mythology books",
-          "Their enormous size and strange appearance would have seemed terrifying and unnatural",
-          "The squid attacked ships regularly",
-          "Scientists told them they were monsters"
-        ],
-        answer: 1,
-        explanation: "A creature up to 13 meters long, rarely seen, and unlike anything familiar would naturally inspire fear and mythological interpretations in people with no scientific context."
-      }
-    ]
-  }
-];
-
-/* ═══════════════════════════════════════════════════════════════
-   GAME STATE
-═══════════════════════════════════════════════════════════════ */
-const MAX_LIVES = 5;
-
-const state = {
-  lives: MAX_LIVES,
-  score: 0,
-  totalQ: 0,
-  answered: false,
-  queue: [],       // shuffled question refs
-  currentQ: null
-};
-
-/* Build an infinite shuffled queue of questions */
-function buildQueue() {
-  // flatten all questions with passage reference
-  const all = [];
-  DATA.forEach(passage => {
-    passage.questions.forEach(q => {
-      all.push({ passage, question: q });
-    });
-  });
-  // Fisher-Yates shuffle
-  for (let i = all.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [all[i], all[j]] = [all[j], all[i]];
-  }
-  return all;
-}
-
-function getNext() {
-  if (state.queue.length === 0) state.queue = buildQueue();
-  return state.queue.shift();
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   UI HELPERS
-═══════════════════════════════════════════════════════════════ */
-function $(id) { return document.getElementById(id); }
-
-function renderLives() {
-  const el = $('life-icons');
-  el.innerHTML = '';
-  for (let i = 0; i < MAX_LIVES; i++) {
-    const h = document.createElement('span');
-    h.className = 'heart' + (i >= state.lives ? ' lost' : '');
-    h.textContent = '❤️';
-    el.appendChild(h);
-  }
-}
-
-function renderScore() {
-  const el = $('score-value');
-  el.textContent = state.score;
-  el.classList.remove('score-bump');
-  void el.offsetWidth; // reflow
-  el.classList.add('score-bump');
-}
-
-function renderHUD() {
-  renderScore();
-  renderLives();
-  $('total-value').textContent = state.totalQ;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   QUESTION RENDER
-═══════════════════════════════════════════════════════════════ */
-const LETTERS = ['A', 'B', 'C', 'D'];
-
-function showQuestion(item) {
-  state.currentQ = item;
-  state.answered = false;
-
-  const { passage, question } = item;
-
-  // Passage
-  $('level-badge').textContent = passage.level;
-  $('passage-title').textContent = passage.title;
-  $('passage-text').textContent = passage.text;
-
-  // Q counter & progress (cycles 0–100 every 10 questions)
-  $('q-num').textContent = state.totalQ + 1;
-  const pct = ((state.totalQ % 10) / 10) * 100;
-  $('prog-fill').style.width = pct + '%';
-
-  // Type badge
-  const badge = $('q-type-badge');
-  if (question.type === 'literal') {
-    badge.textContent = '🔍 Literal';
-    badge.className = 'q-type-badge literal';
-  } else {
-    badge.textContent = '💡 Inferential';
-    badge.className = 'q-type-badge inferential';
-  }
-
-  // Question text
-  $('question-text').textContent = question.text;
-
-  // Options
-  const grid = $('options-grid');
-  grid.innerHTML = '';
-  question.options.forEach((opt, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'option-btn';
-    btn.innerHTML = `<span class="letter">${LETTERS[i]}</span>${opt}`;
-    btn.onclick = () => selectAnswer(i);
-    grid.appendChild(btn);
-  });
-
-  // Hide feedback & next
-  const toast = $('feedback-toast');
-  toast.className = 'feedback-toast';
-  const next = $('btn-next');
-  next.className = 'btn-next';
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   ANSWER LOGIC
-═══════════════════════════════════════════════════════════════ */
-function selectAnswer(chosenIdx) {
-  if (state.answered) return;
-  state.answered = true;
-  state.totalQ++;
-
-  const { question } = state.currentQ;
-  const correct = chosenIdx === question.answer;
-  const buttons = $('options-grid').querySelectorAll('.option-btn');
-
-  // Style buttons
-  buttons.forEach((btn, i) => {
-    btn.disabled = true;
-    if (i === question.answer) {
-      btn.classList.add('correct');
-    } else if (i === chosenIdx && !correct) {
-      btn.classList.add('wrong');
-    } else {
-      btn.classList.add('dimmed');
+      return "Una letra que esconde una historia extraordinaria.";
     }
-  });
 
-  // Update state
-  if (correct) {
-    state.score++;
-  } else {
-    state.lives--;
-  }
-  renderHUD();
+    const colorClasses = [
+      ['#fbd0e4','#b04070'],['#e8d0f8','#8040b0'],['#d0e8fb','#3070b0'],
+      ['#d0fbe8','#2a8060'],['#fbe8d0','#a06030'],['#fbd0f0','#a03080'],
+      ['#d0fbf8','#2a8080'],['#f0fbd0','#6a8030']
+    ];
 
-  // Feedback toast
-  const toast = $('feedback-toast');
-  $('feedback-icon').textContent = correct ? '✅' : '❌';
-  $('feedback-msg').textContent = correct ? 'Correct! Well done.' : `Incorrect. The right answer was: "${question.options[question.answer]}"`;
-  $('feedback-exp').textContent = question.explanation;
-  toast.className = 'feedback-toast show ' + (correct ? 'correct-msg' : 'wrong-msg');
+    function generateAcrostic() {
+      const name = document.getElementById('nameInput').value.trim();
+      if (!name) {
+        document.getElementById('nameInput').style.outline = '2px solid #e87090';
+        setTimeout(() => document.getElementById('nameInput').style.outline = '', 1000);
+        return;
+      }
 
-  // Game over?
-  if (state.lives <= 0) {
-    setTimeout(showGameOver, 1200);
-    return;
-  }
+      document.getElementById('loading').classList.add('show');
+      document.getElementById('result').classList.remove('visible');
 
-  // Show next button
-  const next = $('btn-next');
-  next.className = 'btn-next show';
-}
+      setTimeout(() => {
+        document.getElementById('loading').classList.remove('show');
 
-/* ═══════════════════════════════════════════════════════════════
-   NAVIGATION
-═══════════════════════════════════════════════════════════════ */
-function nextQuestion() {
-  showQuestion(getNext());
-}
+        const upper = name.toUpperCase();
+        document.getElementById('nameDisplay').textContent = upper;
 
-function showGameOver() {
-  $('final-score').textContent = state.score;
-  $('overlay').className = 'overlay show';
-}
+        const container = document.getElementById('acrosticoLines');
+        container.innerHTML = '';
 
-function restartGame() {
-  state.lives = MAX_LIVES;
-  state.score = 0;
-  state.totalQ = 0;
-  state.answered = false;
-  state.queue = buildQueue();
-  $('overlay').className = 'overlay';
-  renderHUD();
-  showQuestion(getNext());
-}
+        [...upper].forEach((letter, i) => {
+          if (letter === ' ') return;
+          const phrase = getPhraseForLetter(letter);
+          const [bg, tc] = colorClasses[i % colorClasses.length];
 
-/* ═══════════════════════════════════════════════════════════════
-   INIT
-═══════════════════════════════════════════════════════════════ */
-(function init() {
-  state.queue = buildQueue();
-  renderHUD();
-  showQuestion(getNext());
-})();
-</script>
+          const div = document.createElement('div');
+          div.className = 'line-item';
+          div.style.animationDelay = (i * 0.08) + 's';
+
+          div.innerHTML = `
+            <div class="letter-badge" style="background:${bg}; color:${tc};">${letter}</div>
+            <div class="line-text">${phrase}</div>
+          `;
+          container.appendChild(div);
+        });
+
+        document.getElementById('result').classList.add('visible');
+      }, 900);
+    }
+
+    document.getElementById('nameInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') generateAcrostic();
+    });
+  </script>
+
 </body>
 </html>
